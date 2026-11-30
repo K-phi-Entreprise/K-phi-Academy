@@ -819,6 +819,13 @@ function drawExam(id, status) {
     return;
   }
   if (st.can_start) { box.innerHTML = `<h3>Ready?</h3><p>Starting uses attempt ${st.used + 1} of ${st.max}: ${d.exam.quiz ? d.exam.form.length + " questions, open for 72 hours." : "a fresh company with your own variant of Halden Trading, open for 72 hours."}</p><button class="btn primary" type="button" data-examstart="${esc(id)}">Start exam</button>`; return; }
+  /* the attempt just started: its company is still being built (owner, 2026-11-30: the page said "next attempt
+     opens tomorrow" one minute after Start). Say so, and look again every 5 s until it opens */
+  if ((st.attempts || []).some(a => a.status === "seeding")) {
+    box.innerHTML = `<h3>Preparing your exam company</h3><p class="note">A copy of Halden Trading is being built for your attempt. It usually takes one to three minutes; this page opens it when it is ready.</p>`;
+    clearTimeout(window._examPoll); window._examPoll = setTimeout(() => loadExam(id), 5000);
+    return;
+  }
   box.innerHTML = `<h3>Your exam</h3><p>${st.used >= st.max ? "All three attempts are used." : "Your next attempt opens on " + esc(when(st.next_at)) + "."}</p>`;
 }
 function examOpen(id) { if (SESSION) openPrepared("prepare-exam-" + id); }
