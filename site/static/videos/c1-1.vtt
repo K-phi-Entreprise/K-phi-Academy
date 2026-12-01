@@ -1,26 +1,66 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:04.410
-C1.1 · Accounts by entity and by pool
+00:00:00.750 --> 00:00:03.532
+C1.1 · Connecting your banks
 
 2
-00:00:05.560 --> 00:00:07.884
-Every account belongs to one entity.
+00:00:05.450 --> 00:00:10.933
+In Banking setup, choose Connect a bank, pick the bank and sign in on the bank's own page.
 
 3
-00:00:07.934 --> 00:00:10.244
-Accounts managed together form a pool.
+00:00:10.983 --> 00:00:16.942
+The connection is read-only: K-φ reads balances and movements, it can never move money.
 
 4
-00:00:14.560 --> 00:00:17.320
-Name accounts so people recognise them.
+00:00:18.092 --> 00:00:22.057
+Each connection shows its status, and when its consent expires.
 
 5
-00:00:17.370 --> 00:00:20.369
-Payment-provider accounts stay out of the bank list.
+00:00:22.107 --> 00:00:29.722
+Under PSD2 the consent lasts ninety days: renew it with the bank in a few clicks, the same accounts are reused.
 
 6
-00:00:22.860 --> 00:00:26.173
-Next: C1.2  Header accounts and reserves
+00:00:30.872 --> 00:00:34.862
+For a bank K-φ cannot connect to, import its statement file.
+
+7
+00:00:34.912 --> 00:00:39.951
+CAMT.053, MT940, CSV or Excel.
+
+8
+00:00:41.101 --> 00:00:45.139
+The IBAN in the file decides the account. With none, you choose.
+
+9
+00:00:45.189 --> 00:00:51.604
+Duplicates are skipped by the bank's own reference, or by date, amount and description for a CSV.
+
+10
+00:00:51.654 --> 00:00:56.881
+A statement that does not add up is refused, and a deleted movement does not come back.
+
+11
+00:00:58.031 --> 00:01:01.811
+Balances and movements can be refreshed whenever you need them.
+
+12
+00:01:01.861 --> 00:01:04.755
+Before a meeting, or after a large payment.
+
+13
+00:01:08.031 --> 00:01:13.697
+Balances are kept day by day, and K-φ keeps the movements the bank no longer serves.
+
+14
+00:01:13.747 --> 00:01:19.085
+So any past position can be rebuilt: a month end, a covenant date, a hard week.
+
+15
+00:01:20.235 --> 00:01:23.791
+After a late renewal, check that the missing days were filled.
+
+16
+00:01:27.535 --> 00:01:31.184
+Next: C1.2  Accounts by entity and by pool
 

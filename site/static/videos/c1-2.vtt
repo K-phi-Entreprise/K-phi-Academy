@@ -1,18 +1,26 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:03.938
-C1.2 · Header accounts and reserves
+00:00:00.750 --> 00:00:04.251
+C1.2 · Accounts by entity and by pool
 
 2
-00:00:05.450 --> 00:00:08.433
-The header receives the sweeps or funds the others.
+00:00:05.450 --> 00:00:07.774
+Every account belongs to one entity.
 
 3
-00:00:08.483 --> 00:00:13.123
-Transfers inside a pool are internal: never income, never spending.
+00:00:07.824 --> 00:00:12.257
+Accounts managed together form a pool: in K-φ, an account group.
 
 4
-00:00:15.750 --> 00:00:19.308
-Next: C1.3  Daily balances and history
+00:00:14.450 --> 00:00:17.210
+Name accounts so people recognise them.
+
+5
+00:00:17.260 --> 00:00:21.628
+Payment-provider accounts, such as Airwallex, stay out of the bank list.
+
+6
+00:00:23.078 --> 00:00:25.729
+Next: C1.3  Cash pooling
 

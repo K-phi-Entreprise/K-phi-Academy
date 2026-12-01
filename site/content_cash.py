@@ -14,51 +14,83 @@ COURSE = {
     "lab": "Practise in your own practice company, a copy of Halden Trading, which opens set up: six bank accounts with eleven months of statements, open invoices, and the ledger behind them.",
     "chapters": [
         {"code": "C1", "title": "Bank structure", "lessons": [
-            L("C1.1", "Accounts by entity and by pool", 7,
+            L("C1.1", "Connecting your banks", 8,
+              "Bring every bank account in, and know the checks that keep the data right.",
+              """
+Everything in Cash starts from the banks. There are two ways in.
+
+**Connect the bank.** In Banking setup, choose *Connect a bank*, pick the bank and sign in on the bank's own page. The connection goes through a licensed provider under the open banking rules (PSD2 in Europe and the UK). It is **read-only**: K-φ reads balances and transactions, it cannot move money. Under PSD2 the consent lasts **90 days**; K-φ shows when it expires, and you renew it with the bank in a few clicks. A renewal reuses the same accounts: nothing is created twice.
+
+**Import a statement.** For a bank K-φ cannot connect to, import its statement file: **CAMT.053**, **MT940**, **CSV** or **Excel**.
+
+**The controls on every import.**
+
+- **The right account.** The IBAN in the file decides the account. A file with an IBAN K-φ does not know, or with no IBAN, is not attached to an account by guesswork: you choose.
+- **No duplicates.** A movement already in K-φ is skipped. The bank's own reference is the key; a CSV has none, so date, amount and description are used, and the import says how many lines it skipped. A CAMT.053 of a period you first loaded from a CSV replaces the CSV copies instead of adding to them.
+- **The statement adds up.** When the file carries an opening and a closing balance, opening plus the movements must give the closing. If not, the import is refused rather than loading a broken statement.
+- **What you deleted stays deleted** when the same statement comes again.
+
+**Refresh any time.** A connected bank syncs on its own schedule. You can refresh at any moment: one connection with *Refresh* on its line in Banking setup, or all of them with *Sync now* on the Transactions page. Do it before a meeting or after a large payment.
+
+**History.** Balances are kept **day by day**, and K-φ keeps the movements even when the bank only serves the last 90 days. That rebuilds the position on any past date: a month-end reconciliation, a covenant tested on cash at a date, a hard week to explain. After a consent was renewed late, check that the missing days were filled: a gap shows as a flat line, easy to mistake for a quiet week.
+""",
+              "In your practice company, read Halden Trading Ltd's cash at the banks on 31 January 2026, in GBP.",
+              ["Bank connections are read-only; PSD2 consent is renewed every 90 days.", "Every import is checked: the account by IBAN, duplicates, the statement adding up.", "Refresh any time; balances are kept day by day."]),
+            L("C1.2", "Accounts by entity and by pool", 7,
               "Set up the account structure treasury actually reads.",
               """
-Bank accounts arrive from bank connections or files. Before anything else, give them a structure.
+Once the accounts are in, give them a structure.
 
 - **By entity.** Every account belongs to one legal company. This is what auditors and banks read.
-- **By pool.** Accounts managed together, for example all GBP accounts swept into one, form a pool. This is how the treasurer reads cash day to day.
+- **By pool.** Accounts managed together, for example all GBP accounts swept into one, form a pool. This is how the treasurer reads cash day to day. In K-φ, a pool is an account group.
 
 The same account appears in both views. Choose names people recognise: "HSBC GBP main" says more than an account number.
 
-Accounts held with payment providers are shown apart from bank accounts. They are not part of the bank account list, so they never inflate the bank position by mistake.
+Accounts held with payment providers, such as Airwallex, are shown apart from bank accounts. They are not part of the bank account list, so they never inflate the bank position by mistake.
 """,
               "In your practice company, check which entity each bank account belongs to.",
               ["Every account belongs to one entity.", "Pools group accounts managed together.", "Payment-provider accounts stay out of the bank list."]),
-            L("C1.2", "Header accounts and reserves", 6,
-              "Model cash pools with a header account.",
+            L("C1.3", "Cash pooling", 10,
+              "Understand how a cash pool works, why groups use one, and how to run one with Airwallex.",
               """
-In a pool, one account often acts as the **header**: the account that receives the sweeps or funds the others, and holds the reserve.
+**What a cash pool is.** A group's cash sits in many accounts: one company has surplus while another draws on an overdraft, and the group pays interest on one side while earning little on the other. A cash pool brings those balances together around one **header account**.
 
-Set the header so that:
+**Three ways to pool.**
+
+- **Zero balancing.** At the end of each day the bank sweeps every account to zero: surpluses go up to the header, deficits are covered from it. All the cash sits in one place.
+- **Target balancing.** The same, but each account keeps a target balance (for example 25,000) to pay its own day-to-day outgoings.
+- **Notional pooling.** No money moves: the bank adds the balances up to calculate interest. Simpler, but not offered everywhere, and banks charge for it.
+
+**Why groups pool.**
+
+- **Use the group's own cash before borrowing.** A surplus in one company funds a deficit in another instead of an overdraft.
+- **Less interest and fewer fees.** Fewer overdrafts, fewer idle balances.
+- **One view and one decision point.** The treasurer reads and invests from the header.
+- **Funding where it is needed,** on the account that will actually be drawn.
+
+Pooling across companies creates **intercompany loans**: each sweep is a loan between two group companies, to be recorded, with interest at an arm's-length rate. Agree this with tax and legal before the first sweep.
+
+**Set the pool up in K-φ.** In Banking setup, *Account groups*, create a group for the pool and choose its header account. Then:
 
 - the pool's balance reads at a glance on the header line;
 - transfers between the header and the other accounts are categorised as internal movements, never as income or spending;
-- funding needs show on the account that will actually be drawn.
+- funding needs show on the account that will be drawn.
 
-Ask the treasurer how the pool works in practice: zero-balancing at day end, target balances, or manual transfers. The setup should follow what the bank actually does.
+**With Airwallex.** Each company connects its own Airwallex account in K-φ (Payments, Setup). Airwallex holds balances in several currencies and gives each one local bank details, so customers pay locally. Airwallex does not sweep for you: you run the pool by **target balancing**.
+
+- In **Funding needs**, set a minimum balance per account (a default per entity, or one per account).
+- K-φ lists every account below its minimum, **today or on a day the forecast shows**, how much it is short, and the account best placed to top it up.
+- **Transfer** moves the money between the accounts.
+
+Ask the treasurer how the pool works in practice, the bank's sweeps, target balances or manual transfers, and follow that: the setup should match what actually moves.
 """,
               "In your practice company, create a pool for Halden Trading Ltd's two GBP accounts, with the Operating account as its header.",
-              ["A header account holds the pool's reserve.", "Transfers inside a pool are not income or spending.", "Follow how the bank actually sweeps."]),
-            L("C1.3", "Daily balances and history", 5,
-              "Use stored balances to answer questions about the past.",
-              """
-K-φ stores each account's balance **day by day**. That lets you rebuild the position on any past date, which is what you need for:
-
-- month-end reconciliation with the ledger;
-- checking a covenant that is tested on cash at a date;
-- explaining to a CFO what happened in a given week.
-
-When a bank connection is renewed after a gap, check that the missing days were filled. A gap shows as a flat line in the chart, which is easy to mistake for a quiet week.
-""",
-              "In your practice company, read the group position on 31 January 2026.",
-              ["Balances are stored daily.", "Any past position can be rebuilt.", "Check for gaps after a connection is renewed."]),
+              ["A header account gathers the pool's cash.", "Zero balancing, target balancing or notional pooling.", "Pools cut interest and borrowing; cross-company sweeps are intercompany loans.", "With Airwallex: minimums in Funding needs, then Transfer."]),
         ], "check": [
             Q("Why are payment-provider accounts kept out of the bank account list?", ["They are not real accounts", "So they never inflate the bank position by mistake", "Banks require it"], 1, "They are shown apart so the bank position stays what it says."),
             Q("A transfer from a pool's header to another pool account is...", ["Income", "Spending", "A movement inside the pool"], 2, "It changes neither the pool's total nor the group's."),
+            Q("The same CAMT.053 statement is imported twice. What happens?", ["Every movement is doubled", "Movements already in K-\u03c6 are skipped", "The import is refused"], 1, "Each movement is matched by the bank's own reference and skipped when it is already there."),
+            Q("Under target balancing, each account in the pool...", ["Is swept to zero every day", "Keeps a set balance; the rest goes to the header", "Never moves money"], 1, "Zero balancing empties the accounts; notional pooling moves nothing."),
         ]},
         {"code": "C2", "title": "Transactions", "lessons": [
             L("C2.1", "Categorisation rules", 7,

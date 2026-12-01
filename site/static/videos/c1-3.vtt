@@ -1,22 +1,62 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:04.240
-C1.3 · Daily balances and history
+00:00:00.750 --> 00:00:03.185
+C1.3 · Cash pooling
 
 2
-00:00:05.450 --> 00:00:08.877
-K-φ stores each account's balance day by day.
+00:00:05.450 --> 00:00:11.815
+A group's cash sits in many accounts: one company has surplus while another draws on an overdraft.
 
 3
-00:00:08.927 --> 00:00:13.917
-Any past position can be rebuilt: month end, a covenant date, a hard week.
+00:00:11.865 --> 00:00:15.753
+The group pays interest on one side and earns little on the other.
 
 4
-00:00:15.067 --> 00:00:18.795
-Check missing days were filled after a connection is renewed.
+00:00:16.903 --> 00:00:21.125
+A cash pool brings the balances together around one header account.
 
 5
-00:00:22.367 --> 00:00:25.589
+00:00:21.175 --> 00:00:25.815
+Transfers inside a pool are internal: never income, never spending.
+
+6
+00:00:27.903 --> 00:00:34.881
+Zero balancing sweeps every account to zero at day end. Target balancing leaves each a set balance.
+
+7
+00:00:34.931 --> 00:00:40.531
+Notional pooling moves nothing: the bank adds the balances up to calculate interest.
+
+8
+00:00:41.681 --> 00:00:46.836
+A surplus in one company funds a deficit in another, instead of an overdraft.
+
+9
+00:00:46.886 --> 00:00:53.567
+Sweeps between companies are intercompany loans: agree the interest with tax and legal before the first one.
+
+10
+00:00:54.717 --> 00:01:02.314
+Each company connects its own Airwallex account: balances in several currencies, each with local bank details.
+
+11
+00:01:02.364 --> 00:01:08.590
+Airwallex does not sweep for you: you set a minimum per account, and K-φ shows who will run short.
+
+12
+00:01:09.740 --> 00:01:15.662
+Funding needs lists every account below its minimum, today or on a day the forecast shows.
+
+13
+00:01:15.712 --> 00:01:21.619
+It says how much is short and which account is best placed to top it up. Transfer moves the money.
+
+14
+00:01:22.769 --> 00:01:27.113
+Ask the treasurer how the pool works in practice, and make the setup match it.
+
+15
+00:01:30.069 --> 00:01:33.290
 Next: C2.1  Categorisation rules
 
