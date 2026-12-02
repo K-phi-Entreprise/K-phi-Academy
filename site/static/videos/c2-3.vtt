@@ -9,14 +9,38 @@ C2.3 · Intercompany movements
 Counted as ordinary flows, both sides inflate the group's receipts and payments.
 
 3
-00:00:10.578 --> 00:00:13.988
-Categorise and match both sides as intercompany.
+00:00:10.578 --> 00:00:14.211
+Categorise both sides as intercompany, and match them.
 
 4
-00:00:15.450 --> 00:00:20.488
-A transfer leaving on the 30th and arriving on the 2nd is cash in transit.
+00:00:16.450 --> 00:00:19.845
+Same amount, the two companies, and dates a few days apart.
 
 5
-00:00:23.750 --> 00:00:27.794
+00:00:19.895 --> 00:00:23.246
+Why a few days? Because money takes time to arrive.
+
+6
+00:00:26.450 --> 00:00:30.948
+At month end the money has left one group account and not reached the other.
+
+7
+00:00:30.998 --> 00:00:36.962
+Read from the banks alone, the group looks 250,000 poorer, although nothing was spent.
+
+8
+00:00:38.112 --> 00:00:43.176
+Show the leg still open at month end as cash in transit, not as a real outflow.
+
+9
+00:00:43.226 --> 00:00:45.876
+On 2 October it closes by itself.
+
+10
+00:00:49.112 --> 00:00:55.215
+A same-day match leaves both legs open, and reports a payment and a receipt that never happened.
+
+11
+00:00:56.665 --> 00:01:00.709
 Next: C2.4  Rule suggestions with an assistant
 

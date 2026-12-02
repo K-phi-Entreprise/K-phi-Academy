@@ -143,8 +143,20 @@ If both sides are categorised as ordinary receipts and payments, the group view 
 So:
 
 - **Categorise both sides as intercompany.**
-- **Match them**: same amount (after conversion when the two accounts are in different currencies), close dates, the two group companies as counterparties.
-- **Check timing**: a transfer that leaves on the 30th and arrives on the 2nd sits in neither account at month end. Note it as cash in transit.
+- **Match them**: same amount (after conversion when the two accounts are in different currencies), the two group companies as counterparties, and dates a few days apart, not the same day.
+
+**Why a few days: cash in transit.** Halden Trading Inc. sends 250,000 USD to Halden Trading Ltd on 30 September; it lands on 2 October.
+
+| On 30 September | Without the in-transit line | With it |
+|---|---|---|
+| Inc. bank account | -250,000 | -250,000 |
+| Ltd bank account | 0 | 0 |
+| Cash in transit | | +250,000 |
+| Group position | **250,000 short** | **unchanged** |
+
+At month end the money has left one group account and not reached the other. Read from the banks alone, the group looks 250,000 poorer, although nothing was spent. A match that only pairs same-day movements leaves both legs open and reports a payment and a receipt that never happened for the group.
+
+So: match across a few days, and at month end show the leg still open as **cash in transit**, not as a real outflow. On 2 October it closes by itself.
 """,
               "In your practice company, find the management fee Halden Négoce SAS pays Halden Trading Inc. each month, and check how both sides are categorised.",
               ["For the group, intercompany is neither income nor spending.", "Categorise and match both sides.", "Note cash in transit at period end."]),
