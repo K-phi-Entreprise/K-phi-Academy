@@ -1,18 +1,50 @@
 WEBVTT
 
 1
-00:00:00.750 --> 00:00:03.627
-C2.2 · Reviewing what remains
+00:00:00.750 --> 00:00:03.722
+C2.2 · Checking the rules apply
 
 2
-00:00:05.450 --> 00:00:08.165
-Review on a fixed rhythm, daily or weekly.
+00:00:05.450 --> 00:00:09.343
+Get into the habit of checking, every time you add or change one.
 
 3
-00:00:08.215 --> 00:00:12.032
-A growing "Other" category is a review that is not happening.
+00:00:12.450 --> 00:00:14.516
+Saving does not recompute.
 
 4
-00:00:14.750 --> 00:00:17.841
+00:00:14.566 --> 00:00:17.675
+Press Deduce from history, then read what moved.
+
+5
+00:00:23.450 --> 00:00:30.522
+After the payroll rule, 97% of movements are still unclassified: it fell, so the rule applies.
+
+6
+00:00:30.572 --> 00:00:36.968
+If it does not move, the rule matches nothing: check the field and the exact text, spaces included.
+
+7
+00:00:38.118 --> 00:00:41.563
+History needs at least 20 movements over 6 months.
+
+8
+00:00:41.613 --> 00:00:46.640
+Until then, the entity's total split is used: a fallback, and the page says so.
+
+9
+00:00:51.118 --> 00:00:55.127
+Look for the lines your rule should not catch, not only the ones it should.
+
+10
+00:00:55.177 --> 00:00:59.849
+Then review what remains: one-off, categorise it; recurring, write a rule.
+
+11
+00:01:01.118 --> 00:01:05.325
+An Other category that keeps growing is a review that is not happening.
+
+12
+00:01:08.418 --> 00:01:11.509
 Next: C2.3  Intercompany movements
 

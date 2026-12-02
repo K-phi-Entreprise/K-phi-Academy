@@ -111,20 +111,28 @@ A good set of rules categorises most lines. The rest goes to review.
 """,
               "In your practice company, open Cash, Forecast keys, and in the Classification rules box at the top write a rule with the category payroll. It must catch every payroll payment and nothing else: careful, the transfers to the payroll account mention payroll too. (Mapping rules are another thing: they assign accounts to companies.)",
               ["Categories make the position readable.", "Rules match counterparty, reference or pattern.", "Start with the largest, most regular flows."]),
-            L("C2.2", "Reviewing what remains", 5,
-              "Keep uncategorised transactions at zero.",
+            L("C2.2", "Checking the rules apply, and reviewing what remains", 7,
+              "Make sure every rule does what you meant, and keep uncategorised transactions at zero.",
               """
-What the rules miss goes to **review**. Review it on a fixed rhythm, daily or weekly depending on volume.
+**A saved rule is not yet an applied rule.** Get into the habit of checking, every time you add or change one.
 
-For each line, decide:
+1. **Save rules**, then press **Deduce from history**. Saving does not recompute: until you deduce, nothing below has moved.
+2. **Read the share of movements unclassified.** It should fall after each rule. If it does not move, the rule matches nothing: check the field (description, counterparty or the bank's own category) and the exact text, spaces included.
+3. **Read the basis of each line.**
+   - *history*: the category's own movements decide the split.
+   - *fallback*: there is not enough of them yet (fewer than 20 movements, or less than 6 months), so the entity's total split is used.
+   - *only-account*: the company has one account; there is nothing to split.
+4. **Test against the near misses.** A rule on "payroll" also catches "Transfer to payroll account": look for the lines your rule should not catch, not only the ones it should.
+
+**Then review what remains.** What the rules miss goes to review. Review it on a fixed rhythm, daily or weekly depending on volume. For each line, decide:
 
 - **Categorise it once** if it is a one-off.
 - **Write or adjust a rule** if it will come back.
 
-Track the number of uncategorised lines. It should trend to zero and stay there. An "Other" category that keeps growing is a review that is not happening.
+Track the share unclassified. It should trend to zero and stay there. An "Other" category that keeps growing is a review that is not happening.
 """,
-              "In your practice company, find the transactions without a category and decide, for each, one-off or rule.",
-              ["Review on a fixed rhythm.", "One-off: categorise; recurring: write a rule.", "A growing \"Other\" means review is not happening."]),
+              "In your practice company, after your payroll rule, press Deduce from history and note the share of movements unclassified; then write one more rule and check that the share falls.",
+              ["Save, then Deduce from history: a saved rule is not yet applied.", "The share unclassified must fall after each rule.", "history, fallback, only-account: read the basis.", "Test against the near misses."]),
             L("C2.3", "Intercompany movements", 7,
               "Stop intercompany flows from inflating the group position.",
               """
