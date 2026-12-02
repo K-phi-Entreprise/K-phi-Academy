@@ -5,18 +5,98 @@ WEBVTT
 C3.1 · The cash worksheet
 
 2
-00:00:05.450 --> 00:00:08.610
-A chart on top, a pivot-style report below.
+00:00:05.450 --> 00:00:11.471
+The Monday spreadsheet: statements pasted, forecasts added, currencies converted by hand.
 
 3
-00:00:08.660 --> 00:00:13.021
-Rows and columns are yours: entity, account, category, period.
+00:00:11.521 --> 00:00:16.577
+The cash worksheet replaces it: one screen for the group's cash, past and future.
 
 4
-00:00:15.450 --> 00:00:19.224
-Agree two or three views with the treasurer, so the numbers compare.
+00:00:17.727 --> 00:00:23.144
+Three figures first: cash today, the lowest point ahead and when, and where the range ends.
 
 5
-00:00:22.750 --> 00:00:26.108
+00:00:23.194 --> 00:00:27.980
+The balance line: solid for what the banks report, dashed for the projection.
+
+6
+00:00:29.727 --> 00:00:36.369
+The second chart splits each week into cash in, in green, and cash out, in red, with the net as a dot.
+
+7
+00:00:36.419 --> 00:00:43.285
+A large collection hiding a larger payment run shows at a glance. A balance line alone never shows it.
+
+8
+00:00:44.435 --> 00:00:49.119
+Hover any period: balance at the end, what came in, what went out, and the net.
+
+9
+00:00:49.169 --> 00:00:51.670
+Click it, and you get the lines behind it.
+
+10
+00:00:54.435 --> 00:01:00.325
+Every line carries a status: what the bank holds, what is committed, what history says will come.
+
+11
+00:01:00.375 --> 00:01:05.856
+Together they make the projected balance. Separately, they tell you how much of it is certain.
+
+12
+00:01:07.434 --> 00:01:12.038
+Switch a status off and it leaves the table, the totals and the chart together.
+
+13
+00:01:12.088 --> 00:01:17.109
+AC alone: what really happened, converted at the rates shown under the grand total.
+
+14
+00:01:18.434 --> 00:01:24.475
+By status for the forecast review. Multi-level for the bank review: each bank, each country.
+
+15
+00:01:24.525 --> 00:01:30.562
+By local currency for FX exposure: cash held outside its home currency stands out.
+
+16
+00:01:31.712 --> 00:01:37.947
+Multi-level in months: France, then BNP Paribas, then each branch, currency and company.
+
+17
+00:01:37.997 --> 00:01:42.482
+Every level folds. Expand all and Collapse all do it in one click.
+
+18
+00:01:43.632 --> 00:01:49.353
+One range can span past and future, so actuals and forecast read on one axis.
+
+19
+00:01:49.403 --> 00:01:54.266
+Click a period header to sort by it. Log scale keeps small entities readable.
+
+20
+00:01:55.632 --> 00:02:00.773
+Click any figure: the opening balance, what came in, what went out, the closing balance.
+
+21
+00:02:00.823 --> 00:02:06.248
+Then every movement of the period, largest first, in the account's currency and in yours.
+
+22
+00:02:08.632 --> 00:02:13.607
+The same movements feed the forecast and the position, so the figures agree everywhere.
+
+23
+00:02:13.657 --> 00:02:17.341
+A number nobody can explain is a number nobody trusts.
+
+24
+00:02:19.632 --> 00:02:25.797
+By status over 13 weeks for the cash committee, Multi-level over 12 months for the bank review.
+
+25
+00:02:27.932 --> 00:02:31.290
 Next: C3.2  Presenting the position
 

@@ -184,23 +184,79 @@ You create the rules in K-φ yourself, after review. The assistant proposes; the
             Q("Both sides of an intercompany transfer are categorised as customer receipt and supplier payment. What is wrong in the group view?", ["Nothing", "Receipts and payments are both inflated", "The bank balance is wrong"], 1, "Money that never left the group shows as coming in and going out."),
         ]},
         {"code": "C3", "title": "Cash position", "lessons": [
-            L("C3.1", "The cash worksheet", 7,
-              "Read the position by entity, account, category and period.",
+            L("C3.1", "The cash worksheet", 10,
+              "One screen for the group's cash, past and future, that you slice any way the question needs.",
               """
-The **cash worksheet** shows a chart on top and a pivot-style report below. You choose the rows and columns: entity, account, pool, category, and period (day, week, month).
+Every treasury team has the same Monday morning: download the bank statements, paste them into a spreadsheet, add the forecasts from three other files, convert the currencies, and hope nobody asks a question the layout cannot answer. The **cash worksheet** replaces that file. It is the screen you open first and the one you present from.
 
-Typical questions it answers:
+### One screen, past and future
 
-- Where is our cash today, by entity and currency?
-- What came in and went out last week, by category?
-- Which account is trending down?
+At the top, three figures answer what management asks before anything else:
 
-The chart always shows today's date, so actuals and forecast are clearly separated.
+- **Cash today**: the bank balances of every account, with the date of the latest statement.
+- **Lowest projected**: the lowest balance ahead in the range, and when it happens.
+- **End of the range**: where the group lands at the last date you chose.
 
-Agree with the treasurer on the two or three views used every week, and use the same ones each time, so the numbers are comparable from one week to the next.
+Below them, two charts share one time axis. The first is the **balance at the end of each period**: a solid line for what the banks report, a dashed line for what is projected, and a **Today** marker between the two. The second shows **cash in** (green) and **cash out** (red) for each period, with the **net** as a dot. A month where a large collection hides a larger payment run is visible at a glance, which a balance line alone never shows. Hover any period for its balance, what came in, what went out and the net.
+
+### Three statuses, one projected balance
+
+Every line in the worksheet carries a status:
+
+| Status | What it is | Where it comes from |
+|---|---|---|
+| **AC** · Actual | The bank balance | Your bank connections and statements (lessons C1.1 to C1.3) |
+| **CF** · Confirmed | Forecasts you can name | Open invoices, typed forecasts, transfers and payment runs in flight |
+| **EF** · Estimated | What history says will happen | The recurring average of each account, net of what CF already covers |
+
+Their total is the **projected balance**. Switch a status off with its button above the table and it leaves the table, the totals and the chart together. Keep **AC** alone to see what really happened; add **CF** to see what is committed; add **EF** for the full projection. The difference between the three answers the question every forecast meets: how much of this is certain?
+
+### Slice and dice
+
+The **Layout** decides what the rows are. Three are built in:
+
+- **By status**: company › account › status. The default: each account, and under it what is actual, confirmed and estimated.
+- **Multi-level**: branch country › bank › branch › account currency › company. The view for bank relationship reviews and country exposure: how much sits with each bank, in which country, in which currency.
+- **By local currency**: the country's own currency, then the account currency. Cash held outside its home currency, the FX exposure, stands out.
+
+Every level folds and unfolds; **Expand all** and **Collapse all** do it in one click.
+
+The columns are periods. Choose **Days**, **Weeks** or **Months**, then a **Start** and **End** date, or a **Quick range**: next 2, 4 or 13 weeks, next 12 months, the last 4 or 13 weeks, the last 12 months, or 13 weeks back and 13 weeks ahead. The same range can span the past and the future, so the actuals and the forecast are read on one axis.
+
+Three more controls narrow the view:
+
+- **Company**: the whole group, a sub-group with its subsidiaries, or one company.
+- **Currency**: every figure converted to the currency you choose, at the rates shown under the table with their date.
+- **Scale**: **Log** when one entity is ten times the size of the others, so the small ones still show their trend.
+
+Click a period header to **sort** the rows by their amounts in that period: the largest balances, or the largest drops, come to the top.
+
+### Every figure opens
+
+Click any figure in the table, or any period on the chart, and the worksheet shows what is behind it:
+
+1. the **opening balance** at the end of the previous period;
+2. what **came in** and what **went out**;
+3. the **closing balance**;
+4. every **movement** of the period, largest first, with its date, description, counterparty and account, in the account's currency and in the one you chose.
+
+A number nobody can explain is a number nobody trusts. Here every figure explains itself, down to the bank line, in two clicks.
+
+### Why it beats the spreadsheet
+
+- **Always current.** Refresh the banks and the worksheet follows; nobody pastes anything.
+- **One source.** The same movements feed the forecast, the categories and the position, so the figures agree everywhere.
+- **Any question, same screen.** By bank for the bank review, by currency for FX, by status for the forecast review, by week for the cash committee.
+- **Traceable.** Every total opens on its lines.
+
+### Habits that make it work
+
+Agree with the treasurer on two or three views and use them every week: for example, **By status in weeks over the next 13 weeks** for the cash committee, and **Multi-level in months over the last 12 months** for the quarterly bank review. Read them in the same order each time. The figures then compare from one week to the next, and a change stands out.
+
+Watch the alert above the table: when an account is projected to go below zero, the worksheet names it, with the date and the amount, before it happens.
 """,
-              "In your practice company, open the cash worksheet and set entities in rows, weeks in columns.",
-              ["Chart on top, pivot-style report below.", "Rows and columns are yours to choose.", "Use the same weekly views every time."]),
+              "In your practice company, open the cash worksheet in weeks from 1 May 2026 to 31 January 2027, layout By status. Switch off CF and EF to read the actuals alone, then switch to Multi-level in months and click the August 2026 figure of Halden Négoce SAS: which movement is the largest?",
+              ["Cash today, lowest projected and end of range answer the first questions.", "AC, CF and EF add up to the projected balance; switch each on or off.", "Layouts, periods, ranges, currency and company slice the same data.", "Every figure opens on its movements."]),
             L("C3.2", "Presenting the position", 5,
               "Give management the position in three lines.",
               """
