@@ -109,7 +109,7 @@ Write rules from the largest flows down:
 
 A good set of rules categorises most lines. The rest goes to review.
 """,
-              "In your practice company, open Cash, Forecast keys, and in Classification rules at the bottom write a rule with the category payroll. It must catch every payroll payment and nothing else: careful, the transfers to the payroll account mention payroll too. (Mapping rules are another thing: they assign accounts to companies.)",
+              "In your practice company, open Cash, Forecast keys, and in the Classification rules box at the top write a rule with the category payroll. It must catch every payroll payment and nothing else: careful, the transfers to the payroll account mention payroll too. (Mapping rules are another thing: they assign accounts to companies.)",
               ["Categories make the position readable.", "Rules match counterparty, reference or pattern.", "Start with the largest, most regular flows."]),
             L("C2.2", "Reviewing what remains", 5,
               "Keep uncategorised transactions at zero.",
