@@ -106,7 +106,7 @@ LESSONS = {
      "cap": ["An assistant connected to K-φ reads budget versus actuals and drafts.", "You check every figure and sign."]},
     S("vara", ["The draft must match this page, figure for figure.", "If the assistant quotes a variance this page does not show, it is wrong."], d=8, zoom=1.2),
     {"type": "quote", "d": 8, "l1": "For costs, over budget", "l2": "is unfavourable.", "cap": "Assistants get favourable and unfavourable wrong more than anything else."},
-    E("Next  ·  P4.1  Forecast rules and deterministic replay")]},
+    E("Next  ·  P4.0  One forecast: GL to cash, then budget to cash")]},
 "P4.0": {"scenes": [
     T("One forecast:", "GL to cash, then budget to cash", M("P4.0", 8), "P4.0 · One forecast: GL to cash, then budget to cash"),
     {"type": "flow", "d": 12, "eyebrow": "THREE ZONES, ONE LINE OF MONTHS", "heading": "Actuals, GL to cash, budget to cash", "step": 1.2,
@@ -134,7 +134,7 @@ LESSONS = {
     {"type": "compare", "d": 11, "heading": "One switch on the forecast", "left": "GL to cash (default)", "litems": ["Ledger balances and terms", "Works for any client"], "right": "Open invoices", "ritems": ["Each unpaid invoice", "Needs complete invoices"],
      "cap": ["Opening receivables and payables come from the ledger or from open invoices.", "Use open invoices only when the invoices in K-φ are complete."]},
     S("frules", ["The coverage check reconciles the forecast's opening receivables and payables with the books.", "When it shows reconciles, the forecast starts from the right balances."], d=9, zoom=1.3, focus=(110, 385, 1875, 555)),
-    E("Next  ·  P4.3  Run-rate assumptions, opt-in")]},
+    E("Next  ·  P4.3  Flow rules: generate them, then fit each one")]},
 "P4.3": {"scenes": [
     T("Flow rules:", "generate them, then fit each one", M("P4.3", 12), "P4.3 · Flow rules: generate them, then fit each one"),
     {"type": "flow", "d": 10, "eyebrow": "NO RULES, NO FORECAST", "heading": "Generate them from the chart of accounts", "step": 1.2,
@@ -156,7 +156,7 @@ LESSONS = {
     S("fcexport", ["A line goes rolled up, one entry a month, or in detail: its chevron sends one entry per account family, same totals.", "The Liquidity Plan field is the identifier your TMS reads from the file."], d=11, zoom=1.25, focus=(100, 160, 1880, 470), label="Rollup or detail"),
     S("fclist_x", ["The Forecast List is the outbox, with the scenarios you send from Simulate.", "Download gives the TMS file. Format and Value Mapping fit it to your template.", "K Upload sends it straight to Kyriba."], d=13, zoom=1.2, focus=(1180, 60, 1890, 190), label="Download, upload"),
     {"type": "quote", "d": 8, "l1": "An assumption", "l2": "never reaches a TMS.", "cap": "Without a budget, the run rate shows on screen and is left out of every treasury export."},
-    E("Next  ·  P5.1  Building a scenario")]},
+    E("Next  ·  P4.4  Exporting the forecast to a TMS or a file")]},
 "P5.1": {"scenes": [
     T("Building", "a scenario", M("P5.1", 7), "P5.1 · Building a scenario"),
     {"type": "compare", "d": 10, "heading": "Good scenarios", "left": "Do", "litems": ["One question each", "Two or three drivers", "Moves that have happened"], "right": "Avoid", "ritems": ["\"Bad year\"", "Everything down 20%"],
