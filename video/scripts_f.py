@@ -169,6 +169,6 @@ LESSONS = {
      "cap": "An hour of delay is always cheaper than an unexplained change."},
     {"type": "checklist", "d": 9, "eyebrow": "FOUNDATION", "heading": "You can now", "step": 1.3,
      "items": ["Explain how a tenant is organised", "Set users, roles and approvers", "Bring data in and check it"],
-     "cap": "That completes Foundation. Next comes the exam: setting up Halden Trading."},
-    E("Next  ·  Exam  Set up Halden Trading")]},
+     "cap": "Next, chapter F5: connect it for good, so the data comes in without you."},
+    E("Next  ·  F5.1  From a file to a feed")]},
 }

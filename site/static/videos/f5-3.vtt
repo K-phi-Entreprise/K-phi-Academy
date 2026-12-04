@@ -37,6 +37,6 @@ Tick: load into K-φ each time the sheet changes.
 A row that fails is named with its tab, its line and its field, and nothing of that tab is stored until it passes.
 
 10
-00:00:48.787 --> 00:00:52.357
-Next: F5.4  An API key and Postman
+00:00:48.250 --> 00:00:52.242
+Next: F5.4  Push two ledger lines from Postman
 
