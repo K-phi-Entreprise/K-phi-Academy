@@ -413,7 +413,7 @@ The consequence is deliberate: a tenant with a single user cannot pay. Like a ba
 
 Review who can sign, and their limits, each quarter, along with the roles review. A signer who has left the company is still a signer until someone removes them.
 """,
-              "In your practice company, open Payment rights and check that nobody can both prepare and sign.",
+              "In your practice company, open Cash, Payment setup, Payment rights and check that nobody can both prepare and sign.",
               ["Preparer, approver and two signers are four different people.", "Every signer has a limit; rights changes need a second admin.", "Review signers and limits every quarter."]),
         ], "check": [
             Q("A supplier emails new bank details. What do you do?", ["Update them", "Confirm by calling a known number", "Reply to the email to confirm"], 1, "Changed bank details are the most common fraud route."),

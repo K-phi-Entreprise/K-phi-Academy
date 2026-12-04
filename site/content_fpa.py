@@ -35,15 +35,15 @@ In K-φ **a version is a closing**: 2026-09 is the September 2026 close. Each mo
 - **On the statements** (Balance Sheet, P&L, cash flow statement), the **Versions row** above the statement decides the columns. You can pick several closings at once and read them side by side: June beside September.
 - **On the other pages** (KPIs, forecast, variance, exports), the **first box of the top bar** sets the closing you read "as of". On a statement, picking a closing there that is not already in the Versions row replaces the columns with that one closing.
 
-The app opens on the latest closing. Most mistakes in a review come from reading the wrong version, so say it out loud in a meeting: "these are the figures at the September close".
+The app opens on the latest closing: 2026-10 once you have imported the October file in F3.1, 2026-09 before. Most mistakes in a review come from reading the wrong version, so say it out loud in a meeting: "these are the figures at the September close".
 
 Budgets have versions of their own, which are a different thing: lesson P3.1 covers them.
 """,
               """In your practice company, go back to the June 2026 close and read the cash as it was then.
 1. In the menu on the left, under FP&A > Statements, open Balance Sheet.
 2. Any company will do, or the whole group: the lesson is about versions. ENTITIES in the top bar says which one you are reading.
-3. Above the statement, the Versions row shows the closings; 2026-09, the September close, is selected. Read the line Total Cash & Cash Equivalents.
-4. In the Versions row, click 2026-06: the June close appears as a column beside September.
+3. Above the statement, the Versions row shows the closings, with the latest selected: 2026-09, the September close, or 2026-10 if you imported the October file in F3.1.
+4. In the Versions row, click 2026-06: the June close appears as a column beside the latest one.
 5. Read Total Cash & Cash Equivalents in the 2026-06 column and type it below.""",
               ["A version is a closing, kept as it stood.", "Statements: the Versions row, several closings side by side.", "Other pages: the first box of the top bar sets the closing."]),
             L("P1.1", "P&L year to date, cumulative balance sheet", 7,
@@ -85,7 +85,7 @@ Most surprises come from a few large lines: a reclassification booked in the wro
 When the cause is a classification, fix it once in the account setup. When it is a booking, the fix belongs in the accounting system, followed by a new import. Never adjust the statement itself.
 """,
               """In your practice company, drill from the group's operating expenses for September 2026 down to the ledger lines, then do the same for Halden Trading Inc. alone.
-1. Open P&L Statement (FP&A > Statements). It opens on the September 2026 close, 2026-09.
+1. Open P&L Statement (FP&A > Statements). In the first box of the top bar, choose 2026-09, the September 2026 close: the statement shows that closing alone. (If you imported the October file in F3.1, the app opens on 2026-10.)
 2. The operating expenses are the lines under Gross Profit: Personnel Expenses, Sales & Marketing, IT & Software and the rest. The cost of goods sold (account 5000) sits above Gross Profit and is not one of them.
 3. Click the ▶ next to an account to drill down.
 4. In ENTITIES, click None, then tick Halden Trading Inc. Find its largest operating expense account and type its name or number below.""",
@@ -103,7 +103,7 @@ Getting this right matters for two reasons. Cash forecasts need the outflow on t
 If a client books distributions to an expense account, the P&L margin is understated. Raise it, and agree on the fix in the accounting system.
 """,
               """In your practice company, follow Halden Trading Ltd's profit from the P&L to the balance sheet, at September 2026.
-1. Open P&L Statement (FP&A > Statements). In the top bar: ENTITIES, click None, tick Halden Trading Ltd; check the statement shows the September 2026 close, 2026-09; click Company to read GBP.
+1. Open P&L Statement (FP&A > Statements). In the top bar: ENTITIES, click None, tick Halden Trading Ltd; in the first box of the top bar, choose 2026-09, the September 2026 close (the app opens on 2026-10 if you imported the October file in F3.1); click Company to read GBP.
 2. Keep Basis on YTD. The last line, Net Income, is January to September 2026. Type it in the first box below.
 3. Open Balance Sheet (FP&A > Statements), same top bar. Under Equity, read the line Retained Earnings (Net Income). Type it in the second box.
 4. Compare. The balance sheet line is larger: it holds every profit not yet closed into account 3200, Retained Earnings. Halden has not booked a year-end closing for 2025, so 2025's profit is still in it. Nothing was distributed, so all of it is retained.""",
@@ -132,7 +132,7 @@ K-φ's definitions are the defaults, and some can be adjusted: DSO, DPO and DIO 
 """,
               """In your practice company, read a DSO and the formula behind it.
 1. In the menu on the left, under FP&A > Analyze, open Financial KPIs.
-2. In the top bar, open ENTITIES, click None, then tick Halden Trading Inc.; the period box shows 2026-09.
+2. In the top bar, open ENTITIES, click None, then tick Halden Trading Inc.; in the first box of the top bar, choose 2026-09. (If you imported the October file in F3.1, the app opens on 2026-10.)
 3. Read the DSO tile, under the cash conversion cycle. The line under the figure is its formula: receivables divided by the annualized revenue, times 365, with the revenue averaged over 3 months (WINDOW: 3M, top right).
 4. Type the DSO below. Then click Latest, 6M and 12M in WINDOW to see it move, and come back to 3M.""",
               ["About thirty KPIs, each with its formula and thresholds.", "Names are not standard; read the formula.", "DSO, DPO and DIO: three-month window by default, adjustable."]),
@@ -499,7 +499,7 @@ For a group, the **entity filter drives the valuation**. Multi-country groups ar
 **What moves the value most.** The Value menu shows a sensitivity grid, WACC against terminal growth (or exit multiple), and flags the usual traps: terminal growth above 4%, comparables and DCF more than 30% apart, no illiquidity discount on a private company.
 """,
               """In your practice company, build two cases and see what moves the value.
-1. Open Valuation, under Xplore. In New case, name it Base, pick a country and an industry (they set the risk premiums, beta and multiples), then click Create and read the ledger.
+1. Open Valuation, under Φ Reporting. In New case, name it Base, pick a country and an industry (they set the risk premiums, beta and multiples), then click Create and read the ledger.
 2. In the Inputs panel on the right, read the cost of capital line by line: risk-free rate, equity risk premium, beta, the premiums, the cost of debt.
 3. In Value, read the sensitivity grid: how much one point of WACC or of terminal growth changes the equity value.
 4. Click Duplicate: it opens "Base (copy)", your investor view. Set Company-specific premium to 2 and click Recompute. Compare its equity value with Base (All cases, then open Base).""",

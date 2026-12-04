@@ -189,7 +189,7 @@ Dual control is on by default for Build:
 - letting an extension write into Cash,
 - adding server keys to an extension.
 
-Approvers are named in the account's governance settings, using the roles you already set up. There is no separate mechanism to learn.
+Approvers are named in Admin, Governance, using the roles you already set up. There is no separate mechanism to learn.
 
 The rule for implementers is simple: **the person who prepares a change never approves it.** If a client has only one admin, K-φ's own team confirms Build changes in place of a second admin; do not work around it by creating a second account for the same person.
 
@@ -218,7 +218,7 @@ A short checklist for a new client:
 2. Every approver has two-factor authentication on.
 3. No user holds both preparer and approver duties for the same action.
 """,
-                    "try": "In your practice company, open Cash, Payments, Payment rights and read who can prepare, approve and sign, and each signer's limit.",
+                    "try": "In your practice company, open Cash, Payment setup, Payment rights and read who can prepare, approve and sign, and each signer's limit.",
                     "points": [
                         "Two signers for payments is the default; keep it.",
                         "Admins and approvers should use two-factor authentication.",

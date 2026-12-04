@@ -48,7 +48,7 @@ Most of what the Copilot does is read. A few things it can change, and each work
 
 - **Budget versions.** Ask it to create a budget version, or to fill one from a file, and it does: the version appears in Plan, Budget, and the audit trail records it under "copilot" and your name. Ask for a change only when you mean it, and read the audit trail after.
 - **Connections and sheets.** `/connect <system>` and the sheet assistant do not call a model at all: they follow the system's recipe, and every step (a key, a mapping, a schedule) is your click.
-- **BUILD functions** a company built (course Build) appear as Copilot tools when an admin switches them on. A function that reads runs when asked; **one that changes data comes back as a card with a Confirm button** and runs only when you press it, once, under your name.
+- **BUILD functions.** The functions a company built (course Build) appear as Copilot tools when an admin switches them on. A function that reads runs when asked; **one that changes data comes back as a card with a Confirm button** and runs only when you press it, once, under your name.
 - **Dual control still applies.** A change that needs a second admin waits for one, whoever prepared it.
 """,
               "In your practice company, type /connect in the Copilot and read the choices it gives you. Do not confirm anything.",
@@ -196,7 +196,7 @@ In K-φ, the controls that govern people apply to agents too (Data foundation, c
 - Payments need two signers. An agent can prepare a run; it cannot be one of the signers.
 - Every change is in the audit trail, including those made through a connector.
 """,
-              "In your practice company, Settings, Governance: turn on dual approval for sensitive changes. Then, for the task you picked in A3.1, mark the single point where a person must approve.",
+              "In your practice company, open Admin, Governance and switch on Dual Admin Approval for sensitive changes. Then, for the task you picked in A3.1, mark the single point where a person must approve.",
               ["Approve at the point of effect, not every step.", "Agents act with the connected account's rights.", "Agents can prepare payments, never sign them."]),
             L("A3.3", "Designing an agentic workflow", 8,
               "Write down a workflow so it can be run, checked and improved.",
