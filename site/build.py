@@ -24,9 +24,7 @@ def md(text):
     return markdown.markdown(text, extensions=["tables"])
 
 
-OPEN = [COURSE, AI, MCP, FPA, CASH, TAI]
-# a course being drafted is built only for review (ACADEMY_DRAFTS=1); the live site keeps its outline ("In preparation")
-if os.environ.get("ACADEMY_DRAFTS"): OPEN.append(BUILD)
+OPEN = [COURSE, AI, MCP, FPA, CASH, TAI, BUILD]   # owner, 2026-12-07: "Do the build curriculum"
 
 
 def place_answers(course):
