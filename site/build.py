@@ -13,6 +13,7 @@ from content_mcp import COURSE as MCP
 from content_treasury_ai import COURSE as TAI
 from content_build import COURSE as BUILD
 from content_outlines import OUTLINES, PATHS
+from content_guides import GUIDES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
@@ -141,8 +142,28 @@ def page(title, desc, url, ld, body):
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
             '<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;background:#0B0F1A;color:#EDEFF5}'
             'a{color:#E6FF00}h1{line-height:1.2}.free{display:inline-block;background:#E6FF00;color:#0B0F1A;font-weight:700;padding:2px 10px;border-radius:999px}'
-            'li{margin:2px 0}.muted{color:#98A1B7}</style>\n</head>\n<body>\n'
+            'li{margin:2px 0}.muted{color:#98A1B7}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}'
+            'th,td{border:1px solid #2A3247;padding:6px 10px;text-align:left;vertical-align:top}th{background:#151B2B}'
+            '.btn{display:inline-block;background:#E6FF00;color:#0B0F1A;font-weight:700;padding:8px 16px;border-radius:8px;text-decoration:none}</style>\n</head>\n<body>\n'
             f'<p><a href="{SITE}">K-φ Academy</a></p>\n' + body + '\n</body>\n</html>\n')
+
+
+def guide_pages():
+    """the guides (content_guides.py): public answers to what finance people search for, each its own page"""
+    os.makedirs(os.path.join(DIST, "guides"), exist_ok=True)
+    urls = []
+    for g in GUIDES:
+        url = SITE + "guides/" + g["slug"] + ".html"
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "url": url,
+              "author": ORG, "publisher": ORG, "inLanguage": "en", "isAccessibleForFree": True}
+        others = [o for o in GUIDES if o is not g]
+        body = (f'<h1>{esc(g["h1"])}</h1>\n' + markdown.markdown(g["md"], extensions=["tables"])
+                + '\n<p class="muted">More guides: ' + " · ".join(f'<a href="{o["slug"]}.html">{esc(o["h1"])}</a>' for o in others) + '</p>\n'
+                + f'<p><a class="btn" href="{SITE}">Free courses at the K-φ Academy</a></p>')
+        with open(os.path.join(DIST, "guides", g["slug"] + ".html"), "w", encoding="utf-8") as fh:
+            fh.write(page(g["title"], g["desc"], url, ld, body))
+        urls.append(url)
+    return urls
 
 
 def static_pages(d):
@@ -181,6 +202,7 @@ def static_pages(d):
         with open(os.path.join(DIST, "paths", p["id"] + ".html"), "w", encoding="utf-8") as fh:
             fh.write(page(p["credential"] + ": free AI certification for " + p.get("who", "finance").lower(), "Free credential: " + ", ".join(cname(c) for c in cs) + (". Any AI assistant, final assessment above 80%, verifiable certificate of completion." if p.get("neutral") else ". Practical exam on a live company, verifiable certificate for LinkedIn."), url, ld, body))
         urls.append(url)
+    urls += guide_pages()
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as fh:
@@ -192,6 +214,8 @@ def static_pages(d):
              "and it ends with an assessment passed with more than 80% and a certificate of completion, worth 3 CTP credits (CTP and FPAC holders report them under AFP's independent study rules).", "",
              "## Paths and credentials", ""]
     lines += [f'- [{p["credential"]}]({SITE}paths/{p["id"]}.html): {p.get("who", "")}, about {p.get("hours", "")}; courses: ' + ", ".join(cname(courses[x]) for x in p["courses"] if x in courses) for p in paths]
+    lines += ["", "## Guides", ""]
+    lines += [f'- [{g["title"]}]({SITE}guides/{g["slug"]}.html): {g["desc"]}' for g in GUIDES]
     lines += ["", "## Courses", ""]
     lines += [f'- [{cname(c)}]({SITE}courses/{c["id"]}.html): {c.get("summary", "")} ({c.get("duration", "")}, free{"" if c.get("status") == "available" else ", in preparation"})' for c in d["courses"]]
     with open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8") as fh:
@@ -215,7 +239,7 @@ def main():
                 {"@type": "WebSite", "name": "K-φ Academy", "url": SITE, "description": DESC, "publisher": {"@id": "https://k-phi.com/#org"}},
                 {"@type": "ItemList", "name": "K-φ Academy courses", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": course_ld(c, d["paths"])} for i, c in enumerate(d["courses"])]}]}, ensure_ascii=False).replace("</", "<\\/") + '</script>\n'
             '</head>\n<body>\n' + re.sub(r'^<title>[^<]*</title>\n?', '', body) + '\n'
-            '<nav class="seo-index" aria-label="All courses and paths" style="max-width:1180px;margin:40px auto 24px;padding:0 16px;font:13px/1.8 system-ui,sans-serif;color:#98A1B7">Free courses: ' + " · ".join(f'<a href="courses/{c["id"]}.html">{esc(cname(c))}</a>' for c in d["courses"]) + '</nav>\n'
+            '<nav class="seo-index" aria-label="All courses and paths" style="max-width:1180px;margin:40px auto 24px;padding:0 16px;font:13px/1.8 system-ui,sans-serif;color:#98A1B7">Free courses: ' + " · ".join(f'<a href="courses/{c["id"]}.html">{esc(cname(c))}</a>' for c in d["courses"]) + ' · Guides: ' + " · ".join(f'<a href="guides/{g["slug"]}.html">{esc(g["h1"])}</a>' for g in GUIDES) + '</nav>\n'
             '</body>\n</html>\n')
     shutil.copytree(os.path.join(HERE, "static"), DIST, dirs_exist_ok=True)
     with open(os.path.join(DIST, "index.html"), "w", encoding="utf-8") as fh:
