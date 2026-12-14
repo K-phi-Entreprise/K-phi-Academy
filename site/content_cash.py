@@ -145,21 +145,32 @@ So:
 - **Categorise both sides as intercompany.**
 - **Match them**: same amount (after conversion when the two accounts are in different currencies), the two group companies as counterparties, and dates a few days apart, not the same day.
 
-**Why a few days: cash in transit.** Halden Trading Inc. sends 250,000 USD to Halden Trading Ltd on 30 September; it lands on 2 October.
+**Why a few days: cash in transit.** Halden Trading Inc. sends 250,000 USD to Halden Trading Ltd on 30 September; it lands on 2 October. On 30 September the money has left one group account and not reached the other. Read from the banks alone, the group looks 250,000 poorer, although nothing was spent.
 
-| On 30 September | Without the in-transit line | With it |
-|---|---|---|
-| Inc. bank account | -250,000 | -250,000 |
-| Ltd bank account | 0 | 0 |
-| Cash in transit | | +250,000 |
-| Group position | **250,000 short** | **unchanged** |
+K-φ does not guess the transit. It comes from the three statuses of the cash worksheet (lesson C3.1) and the reconciliation that moves a line from one to the next:
 
-At month end the money has left one group account and not reached the other. Read from the banks alone, the group looks 250,000 poorer, although nothing was spent. A match that only pairs same-day movements leaves both legs open and reports a payment and a receipt that never happened for the group.
+- **EF · Estimated**: what history says. A transfer that recurs, such as the monthly management fee, is already in the recurring average of each account.
+- **CF · Confirmed**: what you know is coming. In Cash, Cash forecasts, type the transfer once on Inc.'s account, 30 September, -250,000, with Halden Trading Ltd as third party. K-φ writes the other side itself: +250,000 on Ltd's account in the same currency, same date, linked to the first line. The pair adds nothing to the group: -250,000 and +250,000. A typed line replaces the recurring average on its account and day, so the transfer is not counted twice.
+- **AC · Actual**: what the bank reports.
 
-So: match across a few days, and at month end show the leg still open as **cash in transit**, not as a real outflow. On 2 October it closes by itself.
+**The reconciliation.** A confirmed line is **paid** as soon as the bank shows a movement on the same account for the same amount, from three days before its date onwards. A paid line leaves the forecast, because the money is now in the bank balance; it stays listed with the movement that paid it. A line still unpaid after its date is not dropped: it moves to today and says how many days it is overdue.
+
+Follow the transfer:
+
+| | 29 September | 30 September | 2 October |
+|---|---|---|---|
+| Inc. | CF -250,000 | **AC** -250,000: the bank debit pays the line | AC -250,000 |
+| Ltd | CF +250,000 | CF +250,000, still unpaid: **in transit** | **AC** +250,000: the bank credit pays the line |
+| Group | unchanged | unchanged | unchanged |
+
+The cash in transit is the unpaid side of an intercompany pair whose other side is already actual. Nothing to compute at month end: it is on the worksheet, in CF, on the receiving account, with its overdue days.
+
+Without the typed line, 30 September shows only Inc.'s debit: the group is 250,000 short until 2 October. And if Ltd's credit never comes, the overdue days keep growing on that line: the transfer is chased before anyone has to explain a hole in the position.
+
+Two conditions make it work: **both accounts are connected** (otherwise "not arrived" cannot be told from "not visible"), and the receiving company has an account in the transfer's currency (otherwise K-φ refuses the line rather than put the cash on the wrong account).
 """,
               "In your practice company, find the management fee Halden Négoce SAS pays Halden Trading Inc. each month, and check how both sides are categorised.",
-              ["For the group, intercompany is neither income nor spending.", "Categorise and match both sides.", "Note cash in transit at period end."]),
+              ["For the group, intercompany is neither income nor spending.", "Categorise and match both sides.", "Type the transfer once: K-φ writes the other side.", "The unpaid side, after the other is actual, is the cash in transit."]),
             L("C2.4", "Rule suggestions with an assistant", 6,
               "Use an assistant to propose categorisation rules, and review them before they run.",
               """
